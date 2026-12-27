@@ -1,0 +1,1208 @@
+/* Large vaults share a bounded, independently scrolling grid in Wallets and Trade. */
+#root:has(.walletOverview) :is(.content, .headerInner) {
+  width: 100%;
+}
+#root:has(.walletOverview) .headerInner {
+  height: 64px;
+  padding-inline: clamp(12px, 2vw, 32px);
+}
+#root:has(.walletOverview) footer {
+  display: none;
+}
+#root:has(.walletOverview) .logo img {
+  width: 104px;
+}
+.workspace.walletOverview {
+  padding: 0;
+  display: block;
+}
+#root:has(.walletOverview),
+#root:has(.boardTrade) {
+  --boardRoom: calc(100dvh - 65px);
+}
+#root:has(.testnet):has(.walletOverview) {
+  --boardRoom: calc(100dvh - 100px);
+}
+.walletBoard {
+  --boardEdge: #2c303c;
+  --card: #1d202b;
+  --green: #60e3ac;
+  --violet: #bbb1ff;
+  background: #12141c;
+  color: #f1f2fc;
+  height: max(440px, var(--boardRoom));
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  padding: 0 16px;
+  font:
+    500 13px/1.4 Geist,
+    sans-serif;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -0.012em;
+  container-type: inline-size;
+}
+.boardHead,
+.boardActions,
+.boardFilters,
+.boardSelection,
+.boardBulk,
+.boardTotals,
+.matrixFoot,
+.boardSearch,
+.boardHead h2 {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  min-width: 0;
+}
+.boardHead {
+  padding: 11px 0 10px;
+  justify-content: space-between;
+  gap: 4px;
+}
+.boardHead h2 {
+  font:
+    600 17px/1.4 Geist,
+    sans-serif;
+  letter-spacing: -0.03em;
+  gap: 8px;
+  white-space: nowrap;
+}
+.boardHead h2 svg {
+  color: var(--lime);
+}
+.boardHead h2 span {
+  color: #dddff0;
+  font-size: 12px;
+  font-weight: 550;
+  letter-spacing: 0;
+  border-radius: 6px;
+  background: #2a2d3b;
+  padding: 3px 7px;
+}
+.balanceToken {
+  gap: 5px;
+  min-height: 30px;
+  max-width: 180px;
+  padding: 4px 9px;
+  border-radius: 7px;
+  border: 1px solid #aca1ff50;
+  background: #a69aff12;
+  color: #ccc4ff;
+  font-size: 12.5px;
+  min-width: 0;
+}
+.balanceToken:hover {
+  background: #a69aff25;
+}
+.balanceToken span,
+.balanceColumns button span {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.boardHead .balanceToken {
+  margin: 0 auto 0 8px;
+}
+.balancePicker .searchBar {
+  min-width: 150px;
+  max-width: none;
+  height: 44px;
+  padding-inline: 10px;
+  gap: 6px;
+}
+.balancePicker .searchBar input {
+  min-width: 0;
+}
+.balancePicker .tokenMatches {
+  display: grid;
+  max-height: 275px;
+  overflow: auto;
+  margin-top: 8px;
+}
+.balancePicker .tokenMatches > button {
+  justify-content: space-between;
+  text-align: left;
+  padding: 8px;
+  border-top: 1px solid var(--edge);
+  overflow-wrap: anywhere;
+}
+.balancePicker .tokenMatches code {
+  display: block;
+}
+.balancePicker .tokenMatches > button:hover {
+  background: #ffffff0a;
+}
+.balancePicker .tokenMatches > .row {
+  padding: 6px 0;
+}
+.walletBoard select.liveControl,
+.tradeWallets select.liveControl,
+.overview select.liveControl {
+  width: auto;
+  max-width: 108px;
+  min-width: 0;
+  font-size: 12px;
+  padding: 4px 5px;
+  height: 29px;
+  border: 1px solid #373b4a;
+  background: #232734;
+  color: #d9deed;
+  border-radius: 6px;
+}
+.tradeWallets .balanceTools {
+  gap: 5px;
+}
+.nativeNumber,
+.walletLedger .nativeNumber {
+  color: #60e3ac;
+}
+.assetNumber,
+.walletLedger .assetNumber {
+  color: #c4baff;
+}
+.walletLedger .ledgerValue {
+  min-width: 0;
+  overflow-wrap: anywhere;
+  letter-spacing: -0.01em;
+  text-align: right;
+  font-size: 14px;
+  font-weight: 560;
+  font-variant-numeric: tabular-nums;
+}
+.walletLedger .ledgerValue small {
+  display: none;
+}
+.overview .amount strong {
+  font:
+    620 21px/1.35 Geist,
+    sans-serif;
+  font-variant-numeric: tabular-nums;
+}
+.overview .amount .assetNumber {
+  border-left: 1px solid #555976;
+  padding-left: 12px;
+}
+.overview .amount {
+  row-gap: 5px;
+}
+.tradeRow .holdings .nativeNumber,
+.tradeRow .holdings .assetNumber {
+  font-size: 13px;
+  font-weight: 600;
+}
+.tradeRow .holdings :is(.nativeNumber, .assetNumber) small {
+  color: inherit;
+}
+@media (min-width: 821px) {
+  .walletLedger .walletRow {
+    grid-template-columns: minmax(105px, 1.1fr) minmax(146px, 1fr) minmax(90px, 1fr) minmax(90px, 1fr) 222px;
+    gap: 9px;
+    padding: 8px 14px;
+  }
+  .walletLedger .tableHead {
+    position: sticky;
+    top: 0;
+    z-index: 1;
+    background: #16172b;
+    border-radius: 14px 14px 0 0;
+    min-height: 40px;
+  }
+  .walletLedger .tableHead span:nth-child(n + 3) {
+    text-align: right;
+    font-weight: 600;
+    overflow-wrap: anywhere;
+  }
+  .walletLedger .walletRow > div:nth-child(2) {
+    gap: 2px;
+  }
+}
+@media (max-width: 820px) {
+  .walletLedger .ledgerValue {
+    display: block;
+    text-align: left;
+    border-radius: 6px;
+    background: #ffffff05;
+    padding: 5px 9px;
+    margin-block: 3px;
+  }
+  .walletLedger .ledgerValue small {
+    display: block;
+    color: var(--muted);
+    font-size: 11px;
+  }
+  .overview .amount .assetNumber {
+    border: 0;
+    padding: 0;
+  }
+}
+.boardActions button,
+.boardRefresh,
+.boardSelection button,
+.boardTotals button,
+.matrixFoot button {
+  font-size: 12px;
+  line-height: 1.25;
+  white-space: nowrap;
+  gap: 5px;
+  color: #c5c8d9;
+  min-height: 29px;
+  padding: 6px 9px;
+  border-radius: 6px;
+}
+.boardActions button:hover,
+.boardSelection button:hover:not(:disabled),
+.boardTotals button:hover,
+.matrixFoot button:hover {
+  background: #ffffff0c;
+  color: #fff;
+}
+.boardActions .boardList,
+.boardActions .boardDone {
+  background: #242838;
+  border: 1px solid #353a4b;
+  color: #f6f6ff;
+}
+.boardActions .needsBackup {
+  color: #ffd388;
+}
+.boardActions .needsBackup:after {
+  content: '';
+  border-radius: 50%;
+  background: currentColor;
+  width: 5px;
+  height: 5px;
+}
+.boardActions .boardDone,
+.boardRefresh,
+.boardSelection .selectedOnly[aria-pressed='true'] {
+  background: #98ff5714;
+  color: var(--lime);
+  border: 1px solid #92e05e57;
+}
+.boardRefresh:hover:not(:disabled),
+.boardActions .boardDone:hover {
+  background: #93ff4b24;
+  color: var(--lime);
+}
+.boardFilters {
+  display: grid;
+  grid-template-columns: minmax(140px, 2.4fr) repeat(4, minmax(0, 1fr)) auto;
+  gap: 7px;
+}
+.walletBoard .boardFilters select,
+.boardSearch,
+.boardRefresh {
+  font-size: 12.5px;
+  letter-spacing: -0.012em;
+  min-width: 0;
+  height: 34px;
+  border-radius: 7px;
+}
+.walletBoard .boardFilters select,
+.boardSearch {
+  color: #d2d5e4;
+  background: #1c1f29;
+  border: 1px solid #303443;
+  padding: 0 9px;
+  line-height: 1.3;
+  overflow: hidden;
+  white-space: nowrap;
+}
+.walletBoard .boardSearch input[type='search'] {
+  min-width: 0;
+  flex: 1;
+  padding: 0;
+  height: 100%;
+  font-size: 13px;
+  background: none;
+  box-shadow: none;
+  border: 0;
+}
+.boardSearch svg {
+  color: #979db3;
+}
+.boardSearch:focus-within,
+.walletBoard .boardFilters select:focus {
+  border-color: #93ff4b80;
+}
+.boardSelection {
+  padding: 7px 0;
+  gap: 2px;
+  flex-wrap: wrap;
+  color: #b1b6cd;
+  font-size: 12px;
+}
+.boardSelection .selectedOnly {
+  font-variant-numeric: tabular-nums;
+  color: #ebf0ff;
+  background: #242937;
+  border: 1px solid transparent;
+}
+.boardSelection button:disabled {
+  opacity: 0.52;
+}
+.boardBulk {
+  margin-left: auto;
+  gap: 5px;
+}
+.boardBulk .miniBuy,
+.boardBulk .miniSell {
+  padding-inline: 16px;
+}
+.boardBulk .miniBuy {
+  color: #65eeb3;
+}
+.boardBulk .miniSell {
+  color: #ff8597;
+}
+.boardTotals {
+  flex-wrap: wrap;
+  gap: 5px 15px;
+  padding: 4px 9px;
+  margin-bottom: 6px;
+  border-radius: 6px;
+  background: #1a1e29;
+  color: #a7acc1;
+  font-size: 12px;
+  overflow-wrap: anywhere;
+}
+.boardTotals b {
+  color: var(--green);
+}
+.boardTotals .assetNumber,
+.cellFunds .assetNumber {
+  color: var(--violet);
+}
+.boardTime {
+  margin-left: auto;
+}
+.boardTotals .retryScope {
+  color: #ffc273;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  padding-inline: 3px;
+}
+@container (max-width:1080px) {
+  .boardTotals {
+    column-gap: 8px;
+  }
+  .boardTotals .filterSums {
+    padding-left: 8px;
+    gap: 7px;
+  }
+  .boardTotals .stopBalances {
+    padding-inline: 5px;
+  }
+  .stopBalances span {
+    display: none;
+  }
+}
+.filterSums {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+  font-size: 12px;
+  border-left: 1px solid #363b4e;
+  padding-left: 15px;
+}
+.filterSums span:last-child:not(.nativeNumber) {
+  color: var(--violet);
+}
+.matrix.table .cellName i,
+.matrix.wide .cellName i {
+  width: 11px;
+  height: 11px;
+}
+.workspace:has(.walletLedger) {
+  padding-top: 22px;
+  gap: 13px;
+}
+.workspace:has(.walletLedger) .intro h1 {
+  font-size: 27px;
+}
+.workspace:has(.walletLedger) .intro p {
+  margin: 0;
+  font-size: 12px;
+}
+.workspace:has(.walletLedger) > .warning {
+  padding: 7px 12px;
+  font-size: 13px;
+}
+.workspace:has(.walletLedger) .overview {
+  padding: 12px 16px;
+  gap: 8px;
+}
+.workspace:has(.walletLedger) .overview .secondary {
+  font-size: 12px;
+  padding: 7px 10px;
+  min-height: 34px;
+}
+.workspace:has(.walletLedger) .overview .amount strong {
+  font-size: 17px;
+  letter-spacing: 0;
+}
+.workspace:has(.walletLedger) .walletSearch .gridButton {
+  margin-left: auto;
+}
+.workspace:has(.walletLedger) .walletSearch :is(.gridButton, .searchBar, select) {
+  min-height: 36px;
+  height: 36px;
+  padding-block: 4px;
+  font-size: 13px;
+}
+@container (max-width:800px) {
+  .filterSums {
+    order: 1;
+    width: 100%;
+    border: 0;
+    padding: 0;
+  }
+}
+.matrixScroll {
+  flex: 1;
+  min-height: 0;
+  overflow: auto;
+  overflow-anchor: none;
+  scrollbar-width: thin;
+  scrollbar-color: #505567 transparent;
+  overscroll-behavior: contain;
+  contain: strict;
+  outline-offset: -1px;
+}
+.matrixEmpty {
+  display: grid;
+  place-content: center;
+  height: 100%;
+  gap: 10px;
+  color: var(--muted);
+}
+.matrix {
+  display: grid;
+  align-content: start;
+  box-sizing: border-box;
+  user-select: none;
+}
+.walletCell {
+  position: relative;
+  min-width: 0;
+  margin: 2px;
+  background: var(--card);
+  border-radius: 6px;
+  box-shadow: inset 0 0 0 1px #2b2f3e;
+  overflow: hidden;
+}
+.walletCell:hover,
+.walletCell:focus-within {
+  background: #292d3d;
+  box-shadow: inset 0 0 0 1px #545a70;
+}
+.walletCell.chosen {
+  background: #202f27;
+  box-shadow: inset 0 0 0 1px #8eed5590;
+}
+.walletCell.chosen:hover {
+  background: #2a4032;
+}
+.walletCell .cellPick {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 1px;
+  align-items: stretch;
+  width: 100%;
+  height: 100%;
+  padding: 2px 8px;
+  line-height: 1.26;
+  letter-spacing: -0.01em;
+  font-size: 12px;
+  text-align: left;
+  font-weight: 500;
+}
+.walletCell .cellPick[aria-disabled='true'] {
+  cursor: not-allowed;
+}
+.walletCell button:focus-visible {
+  outline: 2px solid var(--lime);
+  outline-offset: -2px;
+  border-radius: 5px;
+}
+.walletCell .cellMore {
+  position: absolute;
+  top: 0;
+  right: 0;
+  color: #9299b0;
+  width: 23px;
+  height: 21px;
+  border-radius: 5px;
+}
+.walletCell .cellMore:hover,
+.walletCell .cellMore:focus-visible {
+  color: white;
+  background: #43495e;
+}
+.walletCell .cellName,
+.walletCell .cellInfo,
+.cellFunds {
+  min-width: 0;
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  white-space: nowrap;
+  overflow: hidden;
+}
+.walletCell .cellName {
+  flex: none;
+  padding-right: 14px;
+  font-size: 12.5px;
+}
+.walletCell .cellName strong {
+  display: flex;
+  align-items: center;
+  gap: 3px;
+  min-width: 0;
+  font-weight: 560;
+}
+.cellName strong span {
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.cellName strong span:empty {
+  display: none;
+}
+.cellName code {
+  margin-left: auto;
+  flex: none;
+  font-size: 10px;
+  opacity: 0.86;
+}
+.dense .cellName code {
+  font-size: 9px;
+}
+.ticket .selectedAmounts .lowFunds span {
+  color: #ffce86;
+}
+.selectedAmounts button {
+  font-size: 17px;
+  min-width: 24px;
+  line-height: 1.1;
+  color: var(--muted);
+}
+.selectedAmounts button:hover {
+  color: var(--sell);
+}
+.boardWarning {
+  color: #ffd188;
+  font-size: 12px;
+  padding: 7px 10px;
+  background: #ffbd6e0d;
+  border-radius: 6px;
+}
+.boardWarning button {
+  text-decoration: underline;
+  margin-left: 5px;
+}
+.suggestions button.marketShortcut {
+  margin-left: auto;
+  color: var(--mint);
+  gap: 4px;
+  max-width: 100%;
+  overflow-wrap: anywhere;
+}
+.boardTrade .recent .backToGrid {
+  margin-bottom: 8px;
+  font-size: 12px;
+}
+.boardTrade .marketSearch kbd {
+  display: none;
+}
+.cellName i {
+  width: 9px;
+  height: 9px;
+  border-radius: 3px;
+  border: 1px solid #676e85;
+  flex: none;
+}
+.cellName svg {
+  color: #b7bdda;
+}
+.chosen .cellName,
+.chosen .cellName svg {
+  color: var(--lime);
+}
+.cellInfo,
+.cellFunds {
+  font-size: 11.5px;
+  justify-content: space-between;
+  color: #a6adc6;
+  font-weight: 450;
+}
+.walletCell code {
+  font:
+    11px/1.3 ui-monospace,
+    monospace;
+  letter-spacing: -0.04em;
+  color: #b3b9ce;
+}
+.cellInfo span,
+.cellFunds span {
+  text-overflow: ellipsis;
+  overflow: hidden;
+}
+.cellFunds {
+  color: var(--green);
+  font-weight: 550;
+  letter-spacing: -0.015em;
+}
+.cellFunds .noGas {
+  color: #ffc273;
+}
+.matrixHeads {
+  display: grid;
+  flex: none;
+  font-size: 12px;
+  background: #191c27;
+  border: 1px solid #303443;
+  border-inline: none;
+  border-radius: 5px;
+  color: #aab2c9;
+}
+.matrixHeads .balanceColumns {
+  min-width: 0;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  align-items: center;
+  padding: 0 10px;
+  gap: 5px;
+}
+.matrixHeads .balanceColumns > *:last-child {
+  text-align: right;
+  justify-content: end;
+}
+.matrixHeads .balanceColumns + .balanceColumns {
+  box-shadow: inset 1px 0 #383d50;
+}
+.balanceColumns button {
+  height: 25px;
+  min-width: 0;
+  gap: 3px;
+  justify-content: start;
+  font-size: 12px;
+  letter-spacing: 0;
+}
+.balanceColumns button:disabled {
+  opacity: 0.88;
+  cursor: default;
+}
+.balanceColumns button:not(:disabled):hover {
+  color: white;
+}
+.matrixHeads.dense .balanceColumns {
+  padding-inline: 6px;
+  gap: 2px;
+  font-size: 10px;
+}
+.matrixHeads.dense button {
+  font-size: 11px;
+  height: 22px;
+}
+.matrixHeads.dense svg {
+  display: none;
+}
+.matrix:is(.dense, .compact) .cellFunds {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  font-variant-numeric: tabular-nums;
+  font-size: 12px;
+  letter-spacing: -0.02em;
+}
+.matrix.dense .cellFunds {
+  font-size: 11.5px;
+}
+.matrix:is(.dense, .compact) .cellFunds > :last-child {
+  text-align: right;
+}
+.matrix:is(.dense, .compact) .cellFunds:has(code) {
+  grid-template-columns: 1fr auto;
+}
+.matrix:is(.table, .wide) .walletCell {
+  margin: 0 2px;
+  box-shadow: inset 0 -1px #292e3d;
+  border-radius: 0;
+  background: #181b25;
+}
+.matrix:is(.table, .wide) .walletCell:hover {
+  background: #252a37;
+}
+.matrix:is(.table, .wide) .walletCell.chosen {
+  background: #1e3127;
+  box-shadow:
+    inset 2px 0 #91ef5e,
+    inset 0 -1px #304436;
+}
+.matrix:is(.table, .wide) .cellPick,
+.matrixHeads:is(.table, .wide) .balanceColumns {
+  display: grid;
+  grid-template-columns: minmax(0, 1.06fr) repeat(2, minmax(0, 1fr));
+  align-items: center;
+  column-gap: 6px;
+  row-gap: 0;
+  padding: 0 27px 0 8px;
+}
+.matrixHeads:is(.table, .wide) .balanceColumns {
+  padding: 0 29px 0 10px;
+}
+.matrixHeads:is(.table, .wide) .balanceColumns button {
+  justify-content: end;
+}
+.matrix:is(.table, .wide) .cellName {
+  padding-right: 0;
+  gap: 6px;
+}
+.matrix:is(.table, .wide) .cellFunds {
+  display: contents;
+}
+.matrix:is(.table, .wide) .cellFunds span {
+  font-size: 13px;
+  line-height: 1.4;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -0.025em;
+  text-align: right;
+  min-width: 0;
+  white-space: nowrap;
+}
+.matrix:is(.table, .wide) .cellMore {
+  top: 50%;
+  translate: 0 -50%;
+  height: 26px;
+  width: 24px;
+}
+.matrix.wide .cellPick {
+  grid-template-rows: 1fr 1fr;
+  row-gap: 2px;
+}
+.matrix.wide .cellName {
+  grid-area: 1/1;
+  align-self: end;
+}
+.matrix.wide .cellInfo {
+  grid-area: 2/1;
+  align-self: start;
+}
+.matrix.wide .nativeNumber {
+  grid-area: 1/2/3/3;
+}
+.matrix.wide .assetNumber {
+  grid-area: 1/3/3/4;
+}
+.matrix.wide .cellInfo code {
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.matrix.wide .cellFunds span {
+  font-size: 14px;
+}
+.wide .cellPick {
+  padding-inline: 11px;
+  gap: 2px;
+}
+.wide .cellName {
+  font-size: 13px;
+}
+.wide .cellMore {
+  width: 27px;
+  height: 25px;
+}
+.wide .cellFunds {
+  font-size: 12px;
+}
+.dense .walletCell {
+  margin: 1px;
+  border-radius: 4px;
+}
+.dense .cellPick {
+  padding-inline: 5px;
+  gap: 0;
+}
+.dense .cellName {
+  font-size: 11.5px;
+  gap: 3px;
+}
+.dense .cellMore {
+  width: 19px;
+  height: 18px;
+}
+.dense .cellInfo,
+.dense .cellFunds,
+.dense .cellInfo code,
+.dense .cellFunds code {
+  font-size: 10.5px;
+  gap: 2px;
+  letter-spacing: -0.04em;
+}
+.dense .cellFunds span {
+  flex: 1;
+}
+.dense .cellFunds span + span {
+  text-align: right;
+}
+.matrixFoot {
+  padding: 4px 0;
+  color: #a8adc2;
+  font-size: 12px;
+}
+.matrixFoot span:last-child {
+  margin-left: auto;
+}
+.matrixFoot button {
+  padding: 4px 7px;
+  min-height: 26px;
+}
+.matrixTip {
+  margin-left: 10px;
+  color: #979db5;
+}
+.organizePreview {
+  border-radius: 10px;
+  padding: 12px 16px;
+  background: #1b1e33;
+  max-height: 170px;
+  overflow: auto;
+  font-size: 13px;
+  overflow-wrap: anywhere;
+}
+.boardDetail {
+  overflow-wrap: anywhere;
+}
+.boardDetail .row > button {
+  min-height: 39px;
+}
+.tradeWallets .gridButton span,
+.tradeWallets:has(.gridButton) .secondary:not(.gridButton) span {
+  display: none;
+}
+.tradeWallets .pad .gridButton {
+  color: var(--lime);
+}
+.tradeWallets:has(.gridButton) > .pad {
+  flex-wrap: nowrap;
+}
+.tradeWallets:has(.gridButton) > .pad .row {
+  flex-wrap: nowrap;
+  gap: 3px;
+}
+.tradeWallets:has(.gridButton) h3 {
+  gap: 5px;
+}
+.openTradeGrid {
+  display: none;
+}
+.tradeGrid {
+  grid-area: wallets;
+  min-width: 0;
+}
+.tradeGrid .walletBoard {
+  padding-inline: 12px;
+  border-right: 1px solid var(--edge);
+}
+.boardTrade.tradePage {
+  max-width: none;
+}
+@media (min-width: 736px) {
+  .tradePage.boardTrade {
+    --gutter: 16px;
+    grid-template-columns: minmax(0, 1fr) clamp(350px, 30vw, 465px);
+    grid-template-areas: 'wallets header' 'wallets order' 'market market' 'bar bar';
+    grid-template-rows: auto 1fr auto auto;
+  }
+  .boardTrade .deskCenter {
+    padding-top: 16px;
+  }
+  .boardTrade .deskCenter .intro {
+    margin-bottom: 12px;
+  }
+  .boardTrade .deskCenter h1 {
+    font-size: 20px;
+  }
+  .boardTrade .ticket {
+    margin-block: 14px 12px;
+    gap: 11px;
+  }
+  .boardTrade .ticket .orderDetails {
+    padding-top: 10px;
+    gap: 4px;
+  }
+  .boardTrade .ticket .primary {
+    min-height: 43px;
+  }
+  .boardTrade .ticket .amountInput input {
+    padding-block: 9px;
+  }
+  .boardTrade .marketSearch {
+    gap: 7px;
+  }
+  .boardTrade .chainPicker {
+    margin-bottom: 1px;
+  }
+  .boardTrade .deskRight {
+    display: grid;
+    grid-template-columns: minmax(0, 2fr) minmax(250px, 1fr);
+    border-left: 0;
+    border-top: 1px solid var(--edge);
+  }
+  .boardTrade .marketData {
+    display: grid;
+    grid-template-columns: 1fr 1.25fr;
+    column-gap: 20px;
+  }
+  .boardTrade .chartPane,
+  .boardTrade .marketData > p {
+    grid-column: 2;
+    grid-row: 1/4;
+    border: 0;
+    align-self: center;
+  }
+  .boardTrade .recent {
+    border-top: 0;
+    border-left: 1px solid var(--edge);
+  }
+  .boardTrade .dataNote {
+    grid-column: 1/-1;
+  }
+}
+.boardTrade.boardFocus {
+  display: block;
+}
+.boardTrade.boardFocus > :is(.deskCenter, .deskRight, .ticket, .deskBar) {
+  display: none;
+}
+@container (max-width:930px) {
+  .boardFilters {
+    grid-template-columns: minmax(132px, 1.6fr) repeat(4, minmax(0, 1fr)) auto;
+    gap: 5px;
+  }
+  .walletBoard .boardFilters select {
+    padding-inline: 5px;
+  }
+  .boardActions {
+    gap: 3px;
+  }
+  .boardActions .boardTool {
+    display: none;
+  }
+}
+@container (max-width:760px) {
+  .boardFilters {
+    grid-template-columns: repeat(3, minmax(0, 1fr)) auto;
+  }
+  .boardSearch {
+    grid-column: span 2;
+  }
+  .boardRefresh {
+    grid-row: 1;
+    grid-column: 3/-1;
+  }
+  .boardFilters select:last-of-type {
+    min-width: 91px;
+  }
+  .matrixTip {
+    display: none;
+  }
+  .boardActions button span {
+    display: none;
+  }
+  .boardActions button {
+    padding-inline: 6px;
+  }
+  .boardSelection button {
+    padding-inline: 6px;
+  }
+}
+@container (max-width:520px) {
+  .boardHead {
+    padding: 7px 0;
+    gap: 2px;
+  }
+  .boardHead h2 {
+    font-size: 15px;
+    gap: 5px;
+  }
+  .boardHead h2 svg {
+    display: none;
+  }
+  .boardHead h2 {
+    flex: none;
+  }
+  .boardHead .balanceToken {
+    margin-left: 4px;
+    font-size: 11.5px;
+    padding: 4px 5px;
+    gap: 2px;
+  }
+  .boardHead .balanceToken > svg:first-child {
+    display: none;
+  }
+  .boardActions {
+    flex-shrink: 0;
+  }
+  .walletBoard .boardTime {
+    font-size: 11px;
+  }
+  .boardTotals .liveControl {
+    margin-left: auto;
+  }
+  .walletBoard .boardTotals button {
+    margin-left: 0;
+  }
+  .boardActions {
+    gap: 1px;
+  }
+  .boardFilters {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 4px;
+  }
+  .boardFilters select:last-of-type {
+    min-width: 0;
+  }
+  .walletBoard .boardFilters select {
+    font-size: 11.5px;
+    padding-left: 4px;
+    padding-right: 0;
+  }
+  .boardSearch {
+    gap: 4px;
+    padding-inline: 6px;
+  }
+  .boardBulk {
+    margin-left: 0;
+    gap: 4px;
+  }
+  .boardSelection {
+    padding-block: 5px;
+    justify-content: space-between;
+  }
+  .boardTotals {
+    gap: 4px 9px;
+    padding: 2px 6px;
+  }
+  .boardTotals button {
+    margin-left: auto;
+  }
+  .boardTime {
+    margin-left: 0;
+  }
+  .boardActions .boardDone {
+    padding: 6px 8px;
+  }
+  .boardActions .boardDone svg {
+    display: none;
+  }
+  .matrixFoot {
+    gap: 4px;
+    font-size: 11px;
+  }
+  .boardRefresh {
+    font-size: 12px;
+    padding-inline: 4px;
+  }
+}
+@container (max-width:390px) {
+  .boardHead .boardActions button {
+    padding-inline: 5px;
+  }
+  .boardHead .boardActions button.needsBackup:after {
+    display: none;
+  }
+  .boardHead .balanceToken > svg {
+    display: none;
+  }
+  .boardHead .balanceToken {
+    max-width: 84px;
+  }
+  .matrix:is(.table, .wide) .cellFunds span {
+    font-size: 12px;
+  }
+}
+@container (max-width:345px) {
+  .boardHead .boardActions button {
+    padding-inline: 3px;
+  }
+  .boardHead .boardActions .boardDone {
+    padding-inline: 5px;
+  }
+  .boardHead h2 {
+    font-size: 13px;
+    gap: 3px;
+  }
+  .boardHead h2 span {
+    padding-inline: 4px;
+  }
+}
+@media (max-width: 820px) {
+  #root:has(.walletOverview),
+  #root:has(.boardTrade) {
+    --boardRoom: calc(100dvh - 127px - env(safe-area-inset-bottom));
+  }
+  #root:has(.testnet):has(.walletOverview) {
+    --boardRoom: calc(100dvh - 162px - env(safe-area-inset-bottom));
+  }
+  .walletBoard,
+  .tradeGrid .walletBoard {
+    padding-inline: 8px;
+  }
+  .walletBoard .boardSearch input[type='search'] {
+    font-size: 16px;
+  }
+  .walletBoard .boardSearch input::placeholder {
+    font-size: 12px;
+  }
+  .walletSearch .gridButton {
+    order: 2;
+  }
+  .walletSearch .gridButton span {
+    display: none;
+  }
+  .walletSearch {
+    gap: 5px;
+  }
+  .walletSearch .searchBar {
+    min-width: 105px;
+    padding-left: 8px;
+    gap: 4px;
+  }
+  .walletSearch .searchBar input {
+    min-width: 0;
+    flex: 1;
+  }
+}
+@media (max-width: 735px) {
+  .tradeWallets:has(.gridButton) h3 svg {
+    display: none;
+  }
+  .boardTrade:not(.boardFocus) .tradeGrid {
+    order: 2;
+    width: var(--middle);
+    margin: 12px auto 0;
+  }
+  .boardTrade:not(.boardFocus) .tradeGrid .walletBoard {
+    display: none;
+  }
+  .boardTrade:not(.boardFocus) .openTradeGrid {
+    display: flex;
+    width: 100%;
+    background: var(--desk);
+    border-radius: 9px;
+    color: var(--lime);
+    border: 1px solid var(--line);
+    height: 44px;
+  }
+  #root:has(.walletOverview) .logo img {
+    width: 80px;
+  }
+  #root:has(.walletOverview) .headerInner {
+    padding-inline: 4%;
+  }
+}
